@@ -1,0 +1,2175 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CloudSignal — SFMC Insights by Matt</title>
+  <link rel="canonical" href="https://cloudsignal.blog/">
+  <meta name="description" content="Deep-dive insights on Salesforce Marketing Cloud Engagement, Growth & Advanced, and Data Cloud. Real code. Real strategy.">
+  <meta property="og:title" content="CloudSignal — SFMC Insights">
+  <meta property="og:description" content="Practitioner articles on Salesforce Marketing Cloud Engagement, Growth &amp; Advanced, Data Cloud, and Salesforce Personalisation.">
+  <meta property="og:type" content="website">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="dns-prefetch" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;700;800&family=IBM+Plex+Mono:wght@400;500&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;1,9..40,300&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --ink: #0d0d0d;
+      --ink-muted: #555;
+      --ink-ghost: #767676;
+      --surface: #fafaf8;
+      --paper: #ffffff;
+      --rule: #e8e6e0;
+      --accent: #0057FF;
+      --accent-glow: #e0e9ff;
+      --tag-engage: #003D2E;
+      --tag-engage-bg: #d4f0e6;
+      --tag-growth: #2d1a6e;
+      --tag-growth-bg: #e8e2ff;
+      --tag-data: #5c1a00;
+      --tag-data-bg: #ffe5d0;
+      --tag-personal: #003566;
+      --tag-personal-bg: #e0f0ff;
+      --font-display: 'Syne', sans-serif;
+      --font-body: 'DM Sans', sans-serif;
+      --font-mono: 'IBM Plex Mono', monospace;
+      --max: 1160px;
+      --gutter: clamp(1.25rem, 4vw, 3rem);
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: var(--font-body);
+      background: var(--surface);
+      color: var(--ink);
+      line-height: 1.7;
+      font-size: 16px;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* NAV */
+    nav {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(250,250,248,0.92);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--rule);
+    }
+    .nav-inner {
+      max-width: var(--max);
+      margin: 0 auto;
+      padding: 0 var(--gutter);
+      height: 60px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .logo {
+      font-family: var(--font-display);
+      font-weight: 800;
+      font-size: 1.25rem;
+      color: var(--ink);
+      text-decoration: none;
+      letter-spacing: -0.02em;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .logo-dot {
+      width: 8px;
+      height: 8px;
+      background: var(--accent);
+      border-radius: 50%;
+      display: inline-block;
+    }
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 2rem;
+      list-style: none;
+    }
+    .nav-links a {
+      font-size: 0.875rem;
+      font-weight: 400;
+      color: var(--ink-muted);
+      text-decoration: none;
+      transition: color 0.15s;
+      letter-spacing: 0.01em;
+    }
+    .nav-links a:hover { color: var(--ink); }
+    .nav-cta {
+      font-size: 0.8rem;
+      font-weight: 500;
+      background: var(--ink);
+      color: white !important;
+      padding: 6px 16px;
+      border-radius: 20px;
+      transition: background 0.15s !important;
+    }
+    .nav-cta:hover { background: #333 !important; color: white !important; }
+
+    /* HERO */
+    .hero {
+      max-width: var(--max);
+      margin: 0 auto;
+      padding: 5rem var(--gutter) 4rem;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 4rem;
+      align-items: center;
+    }
+    .hero-eyebrow {
+      font-family: var(--font-mono);
+      font-size: 0.75rem;
+      color: var(--accent);
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      margin-bottom: 1rem;
+    }
+    .hero h1 {
+      font-family: var(--font-display);
+      font-weight: 800;
+      font-size: clamp(2.25rem, 4.5vw, 3.75rem);
+      line-height: 1.05;
+      letter-spacing: -0.03em;
+      margin-bottom: 1.5rem;
+    }
+    .hero h1 em {
+      font-style: normal;
+      color: var(--accent);
+    }
+    .hero-sub {
+      font-size: 1.1rem;
+      color: var(--ink-muted);
+      line-height: 1.75;
+      font-weight: 300;
+      max-width: 460px;
+      margin-bottom: 2rem;
+    }
+    .hero-actions {
+      display: flex;
+      gap: 1rem;
+      align-items: center;
+    }
+    .btn-primary {
+      background: var(--accent);
+      color: white;
+      text-decoration: none;
+      padding: 12px 28px;
+      border-radius: 4px;
+      font-weight: 500;
+      font-size: 0.9rem;
+      transition: background 0.15s;
+      letter-spacing: 0.01em;
+    }
+    .btn-primary:hover { background: #0045d0; }
+    .btn-ghost {
+      color: var(--ink);
+      text-decoration: none;
+      font-size: 0.9rem;
+      font-weight: 400;
+      border-bottom: 1px solid var(--rule);
+      padding-bottom: 2px;
+      transition: border-color 0.15s;
+    }
+    .btn-ghost:hover { border-color: var(--ink); }
+
+    /* Hero visual */
+    .hero-visual {
+      position: relative;
+    }
+    .hero-card {
+      background: var(--paper);
+      border: 1px solid var(--rule);
+      border-radius: 8px;
+      padding: 2rem;
+      position: relative;
+    }
+    .hero-card-header {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 1.5rem;
+      padding-bottom: 1rem;
+      border-bottom: 1px solid var(--rule);
+    }
+    .avatar {
+      width: 40px;
+      height: 40px;
+      background: var(--accent-glow);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: var(--font-display);
+      font-weight: 800;
+      font-size: 0.85rem;
+      color: var(--accent);
+    }
+    .metrics-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+    }
+    .metric-tile {
+      background: var(--surface);
+      border: 1px solid var(--rule);
+      border-radius: 6px;
+      padding: 1rem;
+    }
+    .metric-val {
+      font-family: var(--font-display);
+      font-weight: 800;
+      font-size: 1.5rem;
+      letter-spacing: -0.02em;
+    }
+    .metric-label {
+      font-size: 0.75rem;
+      color: var(--ink-ghost);
+      font-family: var(--font-mono);
+      margin-top: 2px;
+    }
+    .metric-up { color: #0d7a4e; }
+    .metric-down { color: #b8270e; }
+    .floating-pill {
+      position: absolute;
+      background: var(--paper);
+      border: 1px solid var(--rule);
+      border-radius: 20px;
+      padding: 6px 14px;
+      font-size: 0.75rem;
+      font-family: var(--font-mono);
+      box-shadow: 0 4px 16px rgba(0,0,0,0.06);
+    }
+    .pill-1 { top: -18px; right: 20px; color: var(--accent); }
+    .pill-2 { bottom: -16px; left: 12px; color: #0d7a4e; }
+
+    /* FILTERS */
+    .section-header {
+      max-width: var(--max);
+      margin: 0 auto;
+      padding: 3rem var(--gutter) 1.5rem;
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      border-bottom: 1px solid var(--rule);
+    }
+    .section-title {
+      font-family: var(--font-display);
+      font-weight: 700;
+      font-size: 1.5rem;
+      letter-spacing: -0.02em;
+    }
+    .filter-tabs {
+      display: flex;
+      gap: 0.5rem;
+    }
+    .filter-tab {
+      font-size: 0.8rem;
+      font-weight: 400;
+      padding: 5px 14px;
+      border: 1px solid var(--rule);
+      border-radius: 20px;
+      cursor: pointer;
+      background: transparent;
+      color: var(--ink-muted);
+      font-family: var(--font-body);
+      transition: all 0.15s;
+    }
+    .filter-tab:hover, .filter-tab.active {
+      background: var(--ink);
+      color: white;
+      border-color: var(--ink);
+    }
+
+    /* BLOG GRID */
+    .blog-grid {
+      max-width: var(--max);
+      margin: 0 auto;
+      padding: 2rem var(--gutter) 5rem;
+      display: grid;
+      grid-template-columns: repeat(12, 1fr);
+      gap: 1.5rem;
+    }
+    .post-card {
+      background: var(--paper);
+      border: 1px solid var(--rule);
+      border-radius: 6px;
+      overflow: hidden;
+      transition: transform 0.2s, box-shadow 0.2s;
+      cursor: pointer;
+      text-decoration: none;
+      color: inherit;
+      display: block;
+    }
+    .post-card:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 8px 32px rgba(0,0,0,0.08);
+    }
+    .post-card.featured { grid-column: 1 / 8; }
+    .post-card.side { grid-column: 8 / 13; }
+    .post-card.third { grid-column: span 4; }
+
+    .post-thumb {
+      height: 220px;
+      position: relative;
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .post-card.featured .post-thumb { height: 280px; }
+    .post-card.side .post-thumb { height: 180px; }
+    .post-card.third .post-thumb { height: 160px; }
+
+    .thumb-engage { background: #003D2E; }
+    .thumb-growth { background: #2d1a6e; }
+    .thumb-data { background: #5c1a00; }
+    .thumb-personal { background: #003566; }
+
+    .thumb-icon {
+      font-family: var(--font-mono);
+      font-size: 0.65rem;
+      letter-spacing: 0.1em;
+      color: rgba(255,255,255,0.35);
+      text-align: center;
+      padding: 1rem;
+      line-height: 1.8;
+    }
+    .post-body { padding: 1.5rem; }
+    .post-tag {
+      display: inline-block;
+      font-size: 0.7rem;
+      font-family: var(--font-mono);
+      font-weight: 500;
+      padding: 3px 10px;
+      border-radius: 3px;
+      margin-bottom: 0.75rem;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+    }
+    .tag-engage { background: var(--tag-engage-bg); color: var(--tag-engage); }
+    .tag-growth { background: var(--tag-growth-bg); color: var(--tag-growth); }
+    .tag-data   { background: var(--tag-data-bg);   color: var(--tag-data); }
+    .tag-personal { background: var(--tag-personal-bg); color: var(--tag-personal); }
+
+    .post-title {
+      font-family: var(--font-display);
+      font-weight: 700;
+      font-size: 1.1rem;
+      line-height: 1.3;
+      letter-spacing: -0.02em;
+      margin-bottom: 0.5rem;
+    }
+    .post-card.featured .post-title { font-size: 1.4rem; }
+    .post-excerpt {
+      font-size: 0.875rem;
+      color: var(--ink-muted);
+      line-height: 1.65;
+      margin-bottom: 1rem;
+      font-weight: 300;
+    }
+    .post-meta {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+      font-size: 0.75rem;
+      color: var(--ink-ghost);
+      font-family: var(--font-mono);
+      border-top: 1px solid var(--rule);
+      padding-top: 0.75rem;
+    }
+    .meta-dot { width: 3px; height: 3px; background: var(--rule); border-radius: 50%; }
+
+    /* hidden posts for filter */
+    .post-card[data-hidden="true"] { display: none; }
+
+    /* ABOUT STRIP */
+    .about-strip {
+      background: var(--ink);
+      color: white;
+    }
+    .about-inner {
+      max-width: var(--max);
+      margin: 0 auto;
+      padding: 5rem var(--gutter);
+      display: grid;
+      grid-template-columns: 1fr 1.4fr;
+      gap: 4rem;
+      align-items: center;
+    }
+    .about-inner h2 {
+      font-family: var(--font-display);
+      font-weight: 800;
+      font-size: clamp(1.75rem, 3vw, 2.75rem);
+      letter-spacing: -0.03em;
+      line-height: 1.1;
+      margin-bottom: 1.5rem;
+    }
+    .about-inner h2 span { color: var(--accent); }
+    .about-inner p {
+      color: rgba(255,255,255,0.65);
+      font-weight: 300;
+      line-height: 1.8;
+      font-size: 1rem;
+      margin-bottom: 1rem;
+    }
+    .skills-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr 1fr;
+      gap: 1px;
+      background: rgba(255,255,255,0.1);
+      border: 1px solid rgba(255,255,255,0.1);
+      border-radius: 6px;
+      overflow: hidden;
+    }
+    .skill-cell {
+      background: #151515;
+      padding: 1.25rem;
+    }
+    .skill-cell strong {
+      display: block;
+      font-family: var(--font-display);
+      font-weight: 700;
+      font-size: 1rem;
+      margin-bottom: 0.25rem;
+    }
+    .skill-cell span {
+      font-size: 0.78rem;
+      color: rgba(255,255,255,0.4);
+      font-family: var(--font-mono);
+    }
+
+    /* NEWSLETTER */
+    .newsletter {
+      max-width: var(--max);
+      margin: 0 auto;
+      padding: 5rem var(--gutter);
+      text-align: center;
+    }
+    .newsletter h2 {
+      font-family: var(--font-display);
+      font-weight: 800;
+      font-size: clamp(1.75rem, 3vw, 2.5rem);
+      letter-spacing: -0.03em;
+      margin-bottom: 0.75rem;
+    }
+    .newsletter p {
+      color: var(--ink-muted);
+      font-weight: 300;
+      margin-bottom: 2rem;
+    }
+    .signup-form {
+      display: flex;
+      max-width: 440px;
+      margin: 0 auto;
+      gap: 0;
+      border: 1px solid var(--rule);
+      border-radius: 6px;
+      overflow: hidden;
+      background: var(--paper);
+    }
+    .signup-form input {
+      flex: 1;
+      padding: 12px 16px;
+      font-size: 0.9rem;
+      font-family: var(--font-body);
+      border: none;
+      outline: none;
+      background: transparent;
+      color: var(--ink);
+    }
+    .signup-form button {
+      padding: 12px 20px;
+      background: var(--ink);
+      color: white;
+      border: none;
+      font-family: var(--font-body);
+      font-weight: 500;
+      font-size: 0.875rem;
+      cursor: pointer;
+      transition: background 0.15s;
+      white-space: nowrap;
+    }
+    .signup-form button:hover { background: #333; }
+
+    /* FOOTER */
+    footer {
+      border-top: 1px solid var(--rule);
+      padding: 2rem var(--gutter);
+      max-width: var(--max);
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    footer .logo { font-size: 1rem; }
+    footer p {
+      font-size: 0.8rem;
+      color: var(--ink-ghost);
+      font-family: var(--font-mono);
+    }
+
+    /* BLOG POST PAGE */
+    .post-page { display: none; }
+    .post-page.visible { display: block; }
+    .main-view { }
+    .main-view.hidden { display: none; }
+
+    .post-hero {
+      max-width: 760px;
+      margin: 0 auto;
+      padding: 4rem var(--gutter) 3rem;
+    }
+    .post-hero .back-link {
+      font-size: 0.8rem;
+      font-family: var(--font-mono);
+      color: var(--ink-muted);
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      margin-bottom: 2rem;
+      cursor: pointer;
+    }
+    .post-hero .back-link:hover { color: var(--ink); }
+    .post-hero h1 {
+      font-family: var(--font-display);
+      font-weight: 800;
+      font-size: clamp(1.75rem, 4vw, 3rem);
+      letter-spacing: -0.03em;
+      line-height: 1.1;
+      margin: 1rem 0 1.25rem;
+    }
+    .post-hero .lead {
+      font-size: 1.2rem;
+      color: var(--ink-muted);
+      font-weight: 300;
+      line-height: 1.75;
+      margin-bottom: 2rem;
+    }
+    .post-byline {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 1rem 0;
+      border-top: 1px solid var(--rule);
+      border-bottom: 1px solid var(--rule);
+      margin-bottom: 3rem;
+      font-size: 0.85rem;
+      color: var(--ink-muted);
+      font-family: var(--font-mono);
+    }
+    .post-content {
+      max-width: 760px;
+      margin: 0 auto;
+      padding: 0 var(--gutter) 5rem;
+    }
+    .post-content h2 {
+      font-family: var(--font-display);
+      font-weight: 700;
+      font-size: 1.5rem;
+      letter-spacing: -0.02em;
+      margin: 2.5rem 0 1rem;
+    }
+    .post-content h3 {
+      font-family: var(--font-display);
+      font-weight: 700;
+      font-size: 1.15rem;
+      margin: 2rem 0 0.75rem;
+    }
+    .post-content p { margin-bottom: 1.25rem; color: #2a2a2a; line-height: 1.8; }
+    .post-content ul, .post-content ol {
+      margin: 1rem 0 1.25rem 1.5rem;
+    }
+    .post-content li { margin-bottom: 0.5rem; line-height: 1.75; }
+    .post-content code {
+      font-family: var(--font-mono);
+      font-size: 0.82rem;
+      background: #f3f2ef;
+      padding: 2px 6px;
+      border-radius: 3px;
+      color: #c0392b;
+    }
+    .post-content pre {
+      background: #0f1117;
+      color: #e8e6e0;
+      font-family: var(--font-mono);
+      font-size: 0.8rem;
+      line-height: 1.7;
+      padding: 1.5rem;
+      border-radius: 6px;
+      overflow-x: auto;
+      margin: 1.5rem 0;
+    }
+    .post-content pre code {
+      background: none;
+      color: inherit;
+      padding: 0;
+      font-size: inherit;
+    }
+    .post-content .callout {
+      background: var(--accent-glow);
+      border-left: 3px solid var(--accent);
+      padding: 1rem 1.25rem;
+      border-radius: 0 4px 4px 0;
+      margin: 1.5rem 0;
+      font-size: 0.9rem;
+    }
+    .post-content .callout strong { color: var(--accent); }
+    .post-content blockquote {
+      border-left: 3px solid var(--rule);
+      padding-left: 1.25rem;
+      color: var(--ink-muted);
+      font-style: italic;
+      margin: 1.5rem 0;
+    }
+    .post-content hr {
+      border: none;
+      border-top: 1px solid var(--rule);
+      margin: 2.5rem 0;
+    }
+
+    /* ABOUT PAGE */
+    .about-page { display: none; }
+    .about-page.visible { display: block; }
+
+    .about-page-hero {
+      background: var(--ink);
+      color: white;
+      padding: 5rem var(--gutter) 4rem;
+    }
+    .about-page-hero-inner {
+      max-width: var(--max);
+      margin: 0 auto;
+    }
+    .about-page-hero .back-link {
+      font-size: 0.8rem;
+      font-family: var(--font-mono);
+      color: rgba(255,255,255,0.45);
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      margin-bottom: 2.5rem;
+      cursor: pointer;
+      background: none;
+      border: none;
+      padding: 0;
+      transition: color 0.15s;
+    }
+    .about-page-hero .back-link:hover { color: rgba(255,255,255,0.85); }
+    .about-page-hero h1 {
+      font-family: var(--font-display);
+      font-weight: 800;
+      font-size: clamp(2rem, 4.5vw, 3.5rem);
+      letter-spacing: -0.03em;
+      line-height: 1.05;
+      max-width: 760px;
+      margin-bottom: 1.5rem;
+    }
+    .about-page-hero h1 span { color: var(--accent); }
+    .about-page-hero .lead {
+      font-size: 1.1rem;
+      color: rgba(255,255,255,0.6);
+      font-weight: 300;
+      line-height: 1.75;
+      max-width: 640px;
+    }
+
+    .about-body {
+      max-width: var(--max);
+      margin: 0 auto;
+      padding: 4rem var(--gutter) 5rem;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 5rem;
+      align-items: start;
+    }
+    .about-body-left {}
+    .about-body-left h2 {
+      font-family: var(--font-display);
+      font-weight: 700;
+      font-size: 1.4rem;
+      letter-spacing: -0.02em;
+      margin-bottom: 1.25rem;
+    }
+    .about-body-left p {
+      color: var(--ink-muted);
+      font-weight: 300;
+      line-height: 1.8;
+      margin-bottom: 1rem;
+    }
+    .about-body-left p strong {
+      color: var(--ink);
+      font-weight: 500;
+    }
+    .about-divider {
+      border: none;
+      border-top: 1px solid var(--rule);
+      margin: 2rem 0;
+    }
+    .about-body-right {}
+    .about-body-right h2 {
+      font-family: var(--font-display);
+      font-weight: 700;
+      font-size: 1.4rem;
+      letter-spacing: -0.02em;
+      margin-bottom: 1.5rem;
+    }
+
+    .category-cards {
+      display: flex;
+      flex-direction: column;
+      gap: 1px;
+      border: 1px solid var(--rule);
+      border-radius: 6px;
+      overflow: hidden;
+      margin-bottom: 2.5rem;
+    }
+    .category-card {
+      background: var(--paper);
+      padding: 1.25rem 1.5rem;
+      display: flex;
+      align-items: flex-start;
+      gap: 1rem;
+    }
+    .category-card + .category-card { border-top: 1px solid var(--rule); }
+    .cat-chip {
+      font-size: 0.7rem;
+      font-family: var(--font-mono);
+      font-weight: 500;
+      padding: 4px 10px;
+      border-radius: 3px;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      white-space: nowrap;
+      flex-shrink: 0;
+      margin-top: 2px;
+    }
+    .cat-desc {
+      font-size: 0.875rem;
+      color: var(--ink-muted);
+      font-weight: 300;
+      line-height: 1.65;
+    }
+    .cat-desc strong {
+      display: block;
+      font-weight: 500;
+      color: var(--ink);
+      margin-bottom: 0.2rem;
+      font-size: 0.9rem;
+    }
+
+    .sandbox-block {
+      background: var(--surface);
+      border: 1px solid var(--rule);
+      border-radius: 6px;
+      padding: 1.5rem;
+    }
+    .sandbox-block h3 {
+      font-family: var(--font-display);
+      font-weight: 700;
+      font-size: 1rem;
+      margin-bottom: 0.75rem;
+      letter-spacing: -0.01em;
+    }
+    .sandbox-block p {
+      font-size: 0.875rem;
+      color: var(--ink-muted);
+      font-weight: 300;
+      line-height: 1.65;
+      margin-bottom: 0;
+    }
+    .sandbox-items {
+      list-style: none;
+      margin-top: 1rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.5rem;
+    }
+    .sandbox-items li {
+      font-size: 0.8rem;
+      font-family: var(--font-mono);
+      color: var(--ink-muted);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .sandbox-items li::before {
+      content: '';
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--rule);
+      flex-shrink: 0;
+    }
+    .sandbox-items li.active { color: var(--ink); }
+    .sandbox-items li.active::before { background: var(--accent); }
+
+    .about-cta-row {
+      display: flex;
+      gap: 1rem;
+      margin-top: 2rem;
+    }
+
+    /* RESPONSIVE */
+    @media (max-width: 900px) {
+      .hero { grid-template-columns: 1fr; }
+      .hero-visual { display: none; }
+      .blog-grid { grid-template-columns: 1fr; }
+      .post-card.featured, .post-card.side, .post-card.third { grid-column: 1 / -1; }
+      .about-inner { grid-template-columns: 1fr; }
+      .skills-grid { grid-template-columns: 1fr 1fr; }
+      .nav-links { display: none; }
+      .about-body { grid-template-columns: 1fr; gap: 3rem; }
+      .about-cta-row { flex-direction: column; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav aria-label="Main navigation">
+  <div class="nav-inner">
+    <a class="logo" href="#" onclick="showHome()" aria-label="CloudSignal home"><span class="logo-dot"></span>CloudSignal</a>
+    <ul class="nav-links">
+      <li><a href="#posts">Articles</a></li>
+      <li><a href="#" onclick="showAbout(); return false;">About</a></li>
+      <li><a href="#newsletter" class="nav-cta">Subscribe</a></li>
+    </ul>
+  </div>
+</nav>
+
+<!-- ===================== MAIN VIEW ===================== -->
+<div class="main-view" id="mainView">
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="hero-text">
+      <p class="hero-eyebrow">// Salesforce Marketing Cloud</p>
+      <h1>Where data<br>meets <em>signal.</em></h1>
+      <p class="hero-sub">Deep-dive articles on SFMC Engagement, Growth & Advanced, and Data Cloud. Written by a practitioner, for practitioners.</p>
+      <div class="hero-actions">
+        <a class="btn-primary" href="#posts">Read the blog</a>
+        <a class="btn-ghost" href="#" onclick="showAbout(); return false;" role="button">About this site</a>
+      </div>
+    </div>
+    <div class="hero-visual">
+      <div class="floating-pill pill-1">// personalisation active</div>
+      <div class="hero-card">
+        <div class="hero-card-header">
+          <div class="avatar">CS</div>
+          <div>
+            <div style="font-weight:500;font-size:0.9rem">CloudSignal Analytics</div>
+            <div style="font-size:0.75rem;color:var(--ink-ghost);font-family:var(--font-mono)">Data Cloud — live</div>
+          </div>
+        </div>
+        <div class="metrics-grid">
+          <div class="metric-tile">
+            <div class="metric-val metric-up">94.2%</div>
+            <div class="metric-label">deliverability</div>
+          </div>
+          <div class="metric-tile">
+            <div class="metric-val">4.7×</div>
+            <div class="metric-label">revenue lift</div>
+          </div>
+          <div class="metric-tile">
+            <div class="metric-val">2.1M</div>
+            <div class="metric-label">segments synced</div>
+          </div>
+          <div class="metric-tile">
+            <div class="metric-val metric-up">↑ 31%</div>
+            <div class="metric-label">open rate</div>
+          </div>
+        </div>
+      </div>
+      <div class="floating-pill pill-2">unified profile resolved</div>
+    </div>
+  </section>
+
+  <!-- BLOG GRID -->
+  <div id="posts">
+    <div class="section-header">
+      <h2 class="section-title">Latest articles</h2>
+      <div class="filter-tabs">
+        <button class="filter-tab active" onclick="filterPosts('all', this)">All</button>
+        <button class="filter-tab" onclick="filterPosts('engagement', this)">Engagement</button>
+        <button class="filter-tab" onclick="filterPosts('growth', this)">Growth & Advanced</button>
+        <button class="filter-tab" onclick="filterPosts('data', this)">Data Cloud</button>
+        <button class="filter-tab" onclick="filterPosts('personal', this)">Personalisation</button>
+      </div>
+    </div>
+
+    <div class="blog-grid">
+
+      <!-- POST 1 — Featured, Engagement -->
+      <a class="post-card featured" href="#" data-category="engagement" onclick="showPost('post1'); return false;" role="button" aria-label="Read: Journey Builder beyond the basics">
+        <div class="post-thumb thumb-engage">
+          <div class="thumb-icon">
+            TRIGGERED_SEND_DEFINITION<br>
+            → JOURNEY_BUILDER_EVENT<br>
+            → CONTACT_DATA [unified]<br>
+            → PERSONALISATION_STRING<br>
+            &nbsp;&nbsp;&nbsp;%%[SET @segment = "high-value"]%%<br>
+            → DECISION_SPLIT [3 paths]<br>
+            → SEND_EMAIL_ACTIVITY
+          </div>
+        </div>
+        <div class="post-body">
+          <span class="post-tag tag-engage">Engagement</span>
+          <div class="post-title">Journey Builder beyond the basics: multi-entry logic, re-entry rules, and suppression that actually works</div>
+          <div class="post-excerpt">Most Journey Builder guides stop at "drag the send activity." Here's what they don't tell you about contact injection, re-entry windows, and the suppression logic that can silently break your sends.</div>
+          <div class="post-meta">
+            <span>Matt</span><span class="meta-dot"></span>
+            <span>12 min read</span><span class="meta-dot"></span>
+            <span>Jun 2025</span>
+          </div>
+        </div>
+      </a>
+
+      <!-- POST 2 — Side, Growth -->
+      <a class="post-card side" href="#" data-category="growth" onclick="showPost('post2'); return false;" role="button" aria-label="Read: AMPscript vs SSJS: when to use which">
+        <div class="post-thumb thumb-growth">
+          <div class="thumb-icon">
+            SELECT SubscriberKey,<br>
+            &nbsp;&nbsp;EmailAddress,<br>
+            &nbsp;&nbsp;LTV_Score<br>
+            FROM ENT.CustomerDMO<br>
+            WHERE Segment = 'VIP'<br>
+            ORDER BY LTV_Score DESC
+          </div>
+        </div>
+        <div class="post-body">
+          <span class="post-tag tag-growth">Growth & Advanced</span>
+          <div class="post-title">Server-side personalisation in SFMC: AMPscript vs SSJS — when to use which</div>
+          <div class="post-excerpt">A practical decision framework for SFMC developers choosing between AMPscript and Server-Side JavaScript for personalisation logic.</div>
+          <div class="post-meta">
+            <span>Matt</span><span class="meta-dot"></span>
+            <span>9 min read</span><span class="meta-dot"></span>
+            <span>May 2025</span>
+          </div>
+        </div>
+      </a>
+
+      <!-- POST 3 — Third, Data Cloud -->
+      <a class="post-card third" href="#" data-category="data" onclick="showPost('post3'); return false;" role="button" aria-label="Read: Data Cloud identity resolution: deterministic vs probabilistic">
+        <div class="post-thumb thumb-data">
+          <div class="thumb-icon">
+            UNIFY(ContactId)<br>
+            → MATCH_RULE: email<br>
+            → MATCH_RULE: phone<br>
+            → RESOLVE: deterministic<br>
+            profile_count: 2.1M
+          </div>
+        </div>
+        <div class="post-body">
+          <span class="post-tag tag-data">Data Cloud</span>
+          <div class="post-title">Data Cloud identity resolution: deterministic vs probabilistic, and when each breaks</div>
+          <div class="post-excerpt">Identity resolution is the beating heart of Data Cloud. Understanding when your match rules fail is what separates good implementations from expensive mistakes.</div>
+          <div class="post-meta">
+            <span>Matt</span><span class="meta-dot"></span>
+            <span>11 min read</span><span class="meta-dot"></span>
+            <span>Apr 2025</span>
+          </div>
+        </div>
+      </a>
+
+      <!-- POST 4 — Third, Growth -->
+      <a class="post-card third" href="#" data-category="growth" onclick="showPost('post4'); return false;" role="button" aria-label="Read: AMPscript patterns for real-world personalisation">
+        <div class="post-thumb thumb-growth">
+          <div class="thumb-icon">
+            SET @results = LookupRows<br>
+            &nbsp;&nbsp;("PurchaseDE",<br>
+            &nbsp;&nbsp;"ContactKey",<br>
+            &nbsp;&nbsp;_SubscriberKey)<br>
+            SET @rowCount =<br>
+            &nbsp;&nbsp;RowCount(@results)
+          </div>
+        </div>
+        <div class="post-body">
+          <span class="post-tag tag-growth">Growth & Advanced</span>
+          <div class="post-title">AMPscript patterns for real-world personalisation: lookups, loops, and error handling</div>
+          <div class="post-excerpt">Production-grade AMPscript patterns that go beyond tutorials — including the error handling patterns that stop your emails breaking silently at 2am.</div>
+          <div class="post-meta">
+            <span>Matt</span><span class="meta-dot"></span>
+            <span>10 min read</span><span class="meta-dot"></span>
+            <span>Mar 2025</span>
+          </div>
+        </div>
+      </a>
+
+      <!-- POST 5 — Third, Data Cloud -->
+      <a class="post-card third" href="#" data-category="data" onclick="showPost('post5'); return false;" role="button" aria-label="Read: Activating Data Cloud segments into SFMC">
+        <div class="post-thumb thumb-data">
+          <div class="thumb-icon">
+            DMO: UnifiedIndividual<br>
+            ↓ Activation Target<br>
+            → Marketing Cloud Org<br>
+            &nbsp;&nbsp;Segment: high_ltv_q3<br>
+            &nbsp;&nbsp;Publish: 09:00 UTC<br>
+            &nbsp;&nbsp;Status: ACTIVE
+          </div>
+        </div>
+        <div class="post-body">
+          <span class="post-tag tag-data">Data Cloud</span>
+          <div class="post-title">Activating Data Cloud segments into SFMC: the complete implementation guide</div>
+          <div class="post-excerpt">A step-by-step walkthrough of activating Data Cloud segments into Marketing Cloud, including the gotchas around activation frequency and data mapping that the documentation skips.</div>
+          <div class="post-meta">
+            <span>Matt</span><span class="meta-dot"></span>
+            <span>13 min read</span><span class="meta-dot"></span>
+            <span>Feb 2025</span>
+          </div>
+        </div>
+      </a>
+
+      <!-- POST 6 — Third, Personalisation -->
+      <a class="post-card third" href="#" data-category="personal" onclick="showPost('post6'); return false;" role="button" aria-label="Read: Salesforce Personalisation beacon setup">
+        <div class="post-thumb thumb-personal">
+          <div class="thumb-icon">
+            BEACON_INIT: siteId<br>
+            → TRACK: ViewItem<br>
+            &nbsp;&nbsp;item: product_12847<br>
+            &nbsp;&nbsp;price: 149.00<br>
+            → SEGMENT: browse_abandon<br>
+            → CAMPAIGN: rec_overlay
+          </div>
+        </div>
+        <div class="post-body">
+          <span class="post-tag tag-personal">Personalisation</span>
+          <div class="post-title">Salesforce Personalisation beacon setup: what the quick-start guide doesn't cover</div>
+          <div class="post-excerpt">Getting the Personalisation beacon installed is the easy part. Getting it to track the right events, in the right shape, for the campaigns you actually want to run — that takes more work.</div>
+          <div class="post-meta">
+            <span>Matt</span><span class="meta-dot"></span>
+            <span>11 min read</span><span class="meta-dot"></span>
+            <span>Jan 2025</span>
+          </div>
+        </div>
+      </a>
+
+      <!-- POST 7 — Third, Personalisation -->
+      <a class="post-card third" href="#" data-category="personal" onclick="showPost('post7'); return false;" role="button" aria-label="Read: Einstein recipes in Salesforce Personalisation">
+        <div class="post-thumb thumb-personal">
+          <div class="thumb-icon">
+            RECIPE: collab_filter<br>
+            → INGREDIENT: ViewItem<br>
+            → INGREDIENT: Purchase<br>
+            EXCLUSION: purchased<br>
+            BOOST: same_category<br>
+            → OUTPUT: 6 items
+          </div>
+        </div>
+        <div class="post-body">
+          <span class="post-tag tag-personal">Personalisation</span>
+          <div class="post-title">Einstein recipes in Salesforce Personalisation: building recommendations that actually convert</div>
+          <div class="post-excerpt">Einstein recipes are only as good as the signals you feed them. A guide to ingredient selection, exclusion rules, and the testing approach that tells you whether your recipe is working.</div>
+          <div class="post-meta">
+            <span>Matt</span><span class="meta-dot"></span>
+            <span>10 min read</span><span class="meta-dot"></span>
+            <span>Dec 2024</span>
+          </div>
+        </div>
+      </a>
+
+    </div>
+  </div>
+
+  <!-- ABOUT -->
+  <div id="about" class="about-strip">
+    <div class="about-inner">
+      <div>
+        <h2>Built in the<br><span>real world.</span><br>Written for it.</h2>
+        <p>CloudSignal is a space to document what I learn working with SFMC day-to-day — and to test the limits of personalisation, automation, and data activation in a live environment.</p>
+        <p>Nothing here comes from vendor docs alone. Every article comes from something I've actually built, broken, or rebuilt.</p>
+      </div>
+      <div class="skills-grid">
+        <div class="skill-cell">
+          <strong>Engagement</strong>
+          <span>Journey Builder · Email Studio · Mobile</span>
+        </div>
+        <div class="skill-cell">
+          <strong>Growth / Advanced</strong>
+          <span>MC Next · Agentic · AI Orchestration</span>
+        </div>
+        <div class="skill-cell">
+          <strong>Data Cloud</strong>
+          <span>Identity Resolution · Segmentation · Activation</span>
+        </div>
+        <div class="skill-cell">
+          <strong>Personalisation</strong>
+          <span>Einstein · Next-best-action · Real-time</span>
+        </div>
+        <div class="skill-cell">
+          <strong>Architecture</strong>
+          <span>Multi-org · BU strategy · Governance</span>
+        </div>
+        <div class="skill-cell">
+          <strong>Testing</strong>
+          <span>A/B · Multivariate · Holdout groups</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- NEWSLETTER -->
+  <div id="newsletter">
+    <div class="newsletter">
+      <h2>New posts, direct to you.</h2>
+      <p>No roundups. No noise. Just the next article when it's ready.</p>
+      <div class="signup-form">
+        <input type="email" placeholder="your@email.com" aria-label="Email address">
+        <button onclick="handleSubscribe()">Subscribe →</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- FOOTER -->
+  <footer>
+    <a class="logo" href="#" onclick="showHome()"><span class="logo-dot"></span>CloudSignal</a>
+    <p>© 2025 · Made for the SFMC community</p>
+  </footer>
+
+</div>
+<!-- ===================== END MAIN VIEW ===================== -->
+
+
+<!-- ===================== POST VIEWS ===================== -->
+
+<!-- POST 1 -->
+<div class="post-page" id="post1">
+  <div class="post-hero">
+    <a class="back-link" onclick="showHome()">← Back to all articles</a>
+    <span class="post-tag tag-engage">Engagement</span>
+    <h1>Journey Builder beyond the basics: multi-entry logic, re-entry rules, and suppression that actually works</h1>
+    <p class="lead">Most Journey Builder guides stop at "drag the send activity." Here's what they don't tell you about contact injection, re-entry windows, and the suppression logic that silently breaks sends.</p>
+    <div class="post-byline">
+      <div class="avatar" style="width:32px;height:32px;font-size:0.75rem;background:var(--tag-engage-bg);color:var(--tag-engage)">M</div>
+      <span>Matt</span>
+      <span>·</span>
+      <span>June 2025</span>
+      <span>·</span>
+      <span>12 min read</span>
+    </div>
+  </div>
+  <div class="post-content">
+    <p>Journey Builder is deceptively easy to get started with. A working journey in an afternoon is genuinely achievable. The gap between "working" and "production-ready," though, is wider than the documentation lets on, and the problems that emerge at scale tend to show up silently.</p>
+
+    <p>This post covers the mechanics that matter when you're running journeys at volume: how contacts enter, how they move, how suppression layers interact, and where things break without anything surfacing in the UI.</p>
+
+    <h2>How contact injection works</h2>
+
+    <p>Contacts enter Journey Builder through an entry source, typically an API Event, a Data Extension, a Salesforce Object, or an Audience. There are two distinct injection models depending on which source you use.</p>
+
+    <p><strong>Batch injection</strong> (Scheduled DE or Audience) evaluates contacts at the configured frequency and injects them as a batch. The first evaluation fires at activation; subsequent ones are periodic. <strong>Event-based injection</strong> (API Event, Interaction Trigger) injects contacts in near-real-time as events fire. There is no batching window, though there is a processing queue.</p>
+
+    <p>The distinction that matters: batch injection evaluates contact <em>eligibility</em> at entry, while event-based injection does not. A DE-based journey re-evaluates your entry criteria filter on every scheduled run. An API Event journey trusts the calling system to send the right contacts.</p>
+
+    <div class="callout">
+      <strong>Worth checking:</strong> if your API Event implementation sends every contactable record nightly as a catch-all, you don't have an event-based journey. You have a batch process with extra steps, and your re-entry rules will be doing far more work than intended.
+    </div>
+
+    <h2>Re-entry: the three modes and their tradeoffs</h2>
+
+    <p>Journey Builder has three re-entry settings. The choice is one of the more consequential configuration decisions in journey design, and each mode has specific failure modes worth understanding.</p>
+
+    <h3>No re-entry</h3>
+    <p>A contact can only be in the journey once, ever. Subsequent entry attempts are silently dropped. This works well for onboarding flows and one-time lifecycle moments. The risk: if your entry source sends a contact again after they've completed the journey and they legitimately need re-entering, those attempts will be dropped without any notification.</p>
+
+    <h3>Re-entry anytime</h3>
+    <p>A contact can be in the journey multiple times simultaneously. There are genuine use cases for this, typically truly event-driven flows where each session is independent (browse abandonment is the common example). Outside those cases, the outcome is usually a contact receiving the same message multiple times in a short window.</p>
+
+    <h3>Re-entry only after exit</h3>
+    <p>A contact can't re-enter while they're still in the journey, but can re-enter once they've exited, whether naturally or via an exit criteria evaluation. This is the right starting point for most use cases.</p>
+
+    <div class="callout">
+      <strong>The detail that catches teams out:</strong> "Re-entry only after exit" evaluates at the point of re-entry attempt. A contact sitting on a 14-day wait activity is still <em>in</em> the journey. Entry attempts during that window are dropped. This is correct behaviour, but teams sometimes expect those attempts to queue rather than discard.
+    </div>
+
+    <h2>Exit criteria: what most teams misconfigure</h2>
+
+    <p>Exit criteria are evaluated periodically against all contacts currently in the journey. A contact that meets the criteria is removed immediately, regardless of where they are in the flow. Three issues come up consistently in production.</p>
+
+    <ol>
+      <li><strong>Evaluation frequency.</strong> Exit criteria runs on a schedule (default 24 hours for Data Extension exits). A contact who should have exited at 09:00 may not exit until the next evaluation at 01:00 the following morning. Any send that fires in that window is a legitimate send from Journey Builder's perspective.</li>
+      <li><strong>Exit criteria vs. suppression.</strong> These are different mechanisms. Exit criteria removes a contact from the journey entirely. A suppression list prevents them receiving sends but leaves them in the journey, progressing through wait activities and splits. Neither substitutes for the other.</li>
+      <li><strong>The conversion race condition.</strong> If you're using a Salesforce Data Object as your exit source and a contact converts, the exit evaluation depends on sync frequency between Salesforce and SFMC. A 15-minute sync lag means a 15-minute window where a converted contact is still eligible for sends in your journey.</li>
+    </ol>
+
+    <h2>Suppression layers and how they interact</h2>
+
+    <p>Suppression in SFMC operates at multiple levels. The interaction between them is not always obvious:</p>
+
+    <pre><code>// Suppression hierarchy (highest to lowest priority)
+1. Global Unsubscribe (Publication List)
+2. Business Unit Suppression List
+3. Journey-level Suppression List  ← frequently missed
+4. Send-level Suppression DE       ← Classic Email Studio sends
+5. AMPscript conditional rendering (not suppression)</code></pre>
+
+    <p>Journey-level suppression is configured in the journey settings, not in individual send activities. It's a DE you populate with subscribers who should never receive sends from this specific journey, regardless of their status elsewhere. A common pattern is to build suppression logic into individual email activities while leaving journey-level suppression unconfigured. The result: suppressed contacts still progress through wait activities and decision splits, and only get suppressed at the individual send step.</p>
+
+    <h2>Decision split timing and data freshness</h2>
+
+    <p>Decision splits evaluate contact data at the moment a contact reaches the split, not at journey entry. For most personalisation use cases, this is the right behaviour. It does create a specific failure mode worth knowing about.</p>
+
+    <p>If your split logic depends on a Data Extension populated by a nightly automation, a contact reaching the split mid-afternoon will be evaluated against yesterday's data. This is expected, but if your journey design assumed near-real-time data, you'll see path distributions that don't match expectations and can be difficult to trace back to the root cause.</p>
+
+    <div class="callout">
+      <strong>One to document:</strong> record the update frequency of every Data Extension that feeds a decision split. Include it in your journey design documentation, not just in someone's head.
+    </div>
+
+    <h2>What Journey Builder's reporting doesn't show you</h2>
+
+    <p>Native reporting gives you activity-level send, open, and click stats. What it doesn't surface clearly:</p>
+
+    <ul>
+      <li>Contacts dropped at entry due to criteria or re-entry rules</li>
+      <li>Contacts who exited via exit criteria vs. natural completion</li>
+      <li>Decision split path distributions over time, which can flag data quality issues</li>
+      <li>Contacts on wait activities who've since been suppressed at a different level</li>
+    </ul>
+
+    <p>For all of these, you'll need to query the Journey Builder data views directly in Automation Studio or use an external analytics layer. The <code>_JourneyActivity</code> and <code>_Journey</code> data views are the starting point.</p>
+
+    <hr>
+
+    <p>The teams that get the most out of Journey Builder aren't necessarily the ones who know every feature. They're the ones who understand which configuration decisions are hard to reverse, and where the platform can fail without telling you.</p>
+  </div>
+</div>
+
+<!-- POST 2 -->
+<div class="post-page" id="post2">
+  <div class="post-hero">
+    <a class="back-link" onclick="showHome()">← Back to all articles</a>
+    <span class="post-tag tag-growth">Growth & Advanced</span>
+    <h1>Server-side personalisation in SFMC: AMPscript vs SSJS — when to use which</h1>
+    <p class="lead">A practical decision framework for SFMC developers choosing between AMPscript and Server-Side JavaScript for personalisation logic.</p>
+    <div class="post-byline">
+      <div class="avatar" style="width:32px;height:32px;font-size:0.75rem;background:var(--tag-growth-bg);color:var(--tag-growth)">M</div>
+      <span>Matt</span><span>·</span><span>May 2025</span><span>·</span><span>9 min read</span>
+    </div>
+  </div>
+  <div class="post-content">
+    <p>The AMPscript vs SSJS question comes up in most SFMC teams eventually, usually triggered by a template that's getting too complex for one language, or a project that clearly needs the other. Both run server-side in SFMC's rendering engine. Both can handle a meaningful overlap of use cases. But they have different strengths, different failure modes, and different maintenance costs, and picking the wrong one for a given context tends to create problems that are slow to unwind.</p>
+
+    <h2>What each language is good at</h2>
+
+    <p>AMPscript is a Salesforce-proprietary declarative scripting language, built specifically for email and SMS personalisation. It doesn't have proper loops for arbitrary collections, it has no native exception handling, and it can't make HTTP calls from Email Studio. What it does have is deep integration with SFMC data structures, good performance for simple lookups, and support across every SFMC send context without special configuration.</p>
+
+    <p>SSJS is JavaScript with access to SFMC's server-side APIs. It runs in a separate execution context from client-side JS. It can make HTTP calls, handle complex data structures, and write to Data Extensions programmatically. It's the more capable language, and the more hazardous one. SSJS errors can fail silently in ways that AMPscript errors generally don't.</p>
+
+    <h2>A framework for choosing</h2>
+
+    <p>The mental model I come back to:</p>
+
+    <ul>
+      <li><strong>Data lookup + simple conditional rendering: AMPscript.</strong> Fast, readable, and understood by most SFMC practitioners who'll maintain the code after you.</li>
+      <li><strong>Complex business logic, multiple API calls, data transformation: SSJS.</strong> Particularly in CloudPages, landing pages, or Automation Studio Script Activities.</li>
+      <li><strong>In emails: AMPscript by default.</strong> SSJS in emails needs a specific block syntax and has more ways to fail. AMPscript errors tend to produce empty strings or configured defaults. SSJS errors can produce raw error output directly in an email body.</li>
+    </ul>
+
+    <h2>AMPscript patterns worth knowing</h2>
+
+    <pre><code>/* Pattern: Safe lookup with default */
+%%[
+  SET @firstName = AttributeValue("FirstName")
+  IF EMPTY(@firstName) THEN
+    SET @firstName = "there"
+  ENDIF
+]%%
+Hi %%=v(@firstName)=%%,
+
+/* Pattern: Lookup from a DE */
+%%[
+  SET @rows = LookupRows("ProductRecommendations_DE",
+    "ContactKey", _SubscriberKey)
+  SET @rowCount = RowCount(@rows)
+  
+  IF @rowCount > 0 THEN
+    SET @row = Row(@rows, 1)
+    SET @productName = Field(@row, "ProductName")
+    SET @productUrl = Field(@row, "URL")
+  ENDIF
+]%%
+
+%%[ IF @rowCount > 0 THEN ]%%
+  We thought you'd like: 
+  &lt;a href="%%=v(@productUrl)=%%"&gt;%%=v(@productName)=%%&lt;/a&gt;
+%%[ ENDIF ]%%</code></pre>
+
+    <h2>Where SSJS earns its place</h2>
+
+    <pre><code>// SSJS in a CloudPage — calling an external API
+// and writing results to a Data Extension
+Platform.Load("Core", "1.1.5");
+
+var endpoint = "https://api.yourplatform.com/v2/recommendations";
+var req = new Script.Util.HttpRequest(endpoint);
+req.method = "GET";
+req.setHeader("Authorization", "Bearer " + Platform.Variable.GetValue("@token"));
+
+var resp = req.send();
+
+if (resp.statusCode == 200) {
+  var data = Platform.Function.ParseJSON(resp.content);
+  
+  // Write each recommendation to a DE
+  for (var i = 0; i < data.items.length; i++) {
+    var item = data.items[i];
+    Platform.Function.UpsertDE("RecommendationCache", 
+      ["ContactKey"], 
+      [Platform.Variable.GetValue("@contactKey")],
+      {
+        "ProductId": item.id,
+        "ProductName": item.name,
+        "Score": item.relevanceScore,
+        "CachedAt": Platform.Function.Now()
+      }
+    );
+  }
+}</code></pre>
+
+    <p>Calling an external API and caching the results in a DE is one of the most common SSJS patterns in production. AMPscript has no equivalent capability in an email context.</p>
+
+    <h2>Using both together</h2>
+
+    <p>The most effective SFMC implementations tend to use both languages for what each does well: SSJS to prepare and cache data (in CloudPages, automations, or via API calls), and AMPscript to render that pre-cached data in email. SSJS handles the data pipeline; AMPscript handles the presentation layer. Email templates stay readable, and the complex logic lives somewhere it can actually be debugged.</p>
+
+    <blockquote>These languages aren't competing for the same job. Treating them as complementary usually produces cleaner, more maintainable implementations than trying to do everything in one.</blockquote>
+
+    <hr>
+
+    <p>The choice between AMPscript and SSJS is mostly about execution context and failure mode tolerance, not raw capability. Know where each runs, understand what happens when each fails, and write code that the next person can follow at 11pm without calling you.</p>
+  </div>
+</div>
+
+<!-- POST 3 -->
+<div class="post-page" id="post3">
+  <div class="post-hero">
+    <a class="back-link" onclick="showHome()">← Back to all articles</a>
+    <span class="post-tag tag-data">Data Cloud</span>
+    <h1>Data Cloud identity resolution: deterministic vs probabilistic, and when each breaks</h1>
+    <p class="lead">Identity resolution is the beating heart of Data Cloud. Understanding when your match rules fail is what separates good implementations from expensive mistakes.</p>
+    <div class="post-byline">
+      <div class="avatar" style="width:32px;height:32px;font-size:0.75rem;background:var(--tag-data-bg);color:var(--tag-data)">M</div>
+      <span>Matt</span><span>·</span><span>April 2025</span><span>·</span><span>11 min read</span>
+    </div>
+  </div>
+  <div class="post-content">
+    <p>Data Cloud's central promise is a unified customer profile — a single record that aggregates every interaction across every system, regardless of where it originated. Identity resolution is what makes that possible. It's also the part of a Data Cloud implementation most likely to produce expensive, hard-to-diagnose problems if you don't understand how the matching logic actually works.</p>
+
+    <h2>The two resolution models</h2>
+
+    <h3>Deterministic matching</h3>
+    <p>Deterministic matching resolves identities using exact matches on known identifiers: email address, phone number, loyalty ID, CRM contact ID. Two records sharing an email address resolve to the same Unified Individual. The logic is straightforward, and it's the right starting point whenever you have reliable, consistent identifiers across your source systems.</p>
+
+    <p>Deterministic matching is high precision, lower recall. It will correctly identify every match it makes, but it will miss cases where identifiers don't align — a customer who used different email addresses at different points in their lifecycle being the obvious example.</p>
+
+    <h3>Probabilistic matching</h3>
+    <p>Probabilistic matching uses statistical inference to identify likely matches where exact identifiers aren't available. It looks at signals like device fingerprint, IP address, behavioural patterns, and demographic data. It finds more matches than deterministic matching, at the cost of some accuracy.</p>
+
+    <div class="callout">
+      <strong>The precision/recall tradeoff is real:</strong> probabilistic matching configured too aggressively will merge profiles that should stay separate. In a household where two adults share a device, it can merge their profiles entirely. The downstream effect is personalisation that seems inexplicably wrong, and it's difficult to trace back to the resolution configuration.
+    </div>
+
+    <h2>How match rules work</h2>
+
+    <p>In Data Cloud, you configure identity resolution through match rules and reconciliation rules. Match rules define what constitutes a match. Reconciliation rules determine which value wins when two merged profiles have conflicting data for the same field.</p>
+
+    <p>A typical match ruleset for a retail brand:</p>
+
+    <pre><code>Match Rule 1 (Deterministic, High Confidence)
+  Identifier: Email Address
+  Match Type: Exact
+  Priority: 1
+
+Match Rule 2 (Deterministic, High Confidence)  
+  Identifier: Phone (normalised E.164)
+  Match Type: Exact
+  Priority: 2
+
+Match Rule 3 (Deterministic, Medium Confidence)
+  Identifier: LoyaltyId
+  Match Type: Exact
+  Priority: 3
+
+Match Rule 4 (Probabilistic, Low Confidence)
+  Signals: Device fingerprint + Postcode + Age range
+  Confidence threshold: 0.85
+  Priority: 4</code></pre>
+
+    <p>Rules evaluate in priority order. A match on Rule 1 carries higher confidence than a match on Rule 4. This feeds into reconciliation: when matched profiles have conflicting field values, the reconciliation rule can be set to prefer data from the higher-confidence match source.</p>
+
+    <h2>Where deterministic matching breaks down</h2>
+
+    <p>Deterministic matching is only as reliable as your data quality. The failure modes are consistent across implementations.</p>
+
+    <ul>
+      <li><strong>Email normalisation inconsistency.</strong> "<a href="/cdn-cgi/l/email-protection" class="__cf_email__" data-cfemail="5d103c29291d38253c302d3138733e3230">[email&#160;protected]</a>" and "<a href="/cdn-cgi/l/email-protection" class="__cf_email__" data-cfemail="4b262a3f3f0b2e332a263b272e65282426">[email&#160;protected]</a>" are the same person. If your source systems don't normalise to lowercase before ingestion, you'll get duplicate profiles. Phone numbers have the same problem — <code>+61412345678</code> vs <code>0412345678</code> vs <code>0412 345 678</code> are all the same number.</li>
+      <li><strong>Shared identifiers.</strong> Family email addresses (e.g. <a href="/cdn-cgi/l/email-protection" class="__cf_email__" data-cfemail="c3a5a2aeaaafba83a6bba2aeb3afa6eda0acae">[email&#160;protected]</a>), corporate email addresses used by multiple employees, or shared loyalty accounts will merge profiles that should be separate. This is not a Data Cloud problem — it's a data collection problem that Data Cloud makes visible.</li>
+      <li><strong>Identifier churn.</strong> A customer who changes their email address and doesn't update their account creates a new profile. The two profiles may never be deterministically linked without a stable first-party ID (loyalty ID, CRM ContactId) that persists across the change.</li>
+    </ul>
+
+    <h2>Where probabilistic matching breaks down</h2>
+
+    <p>Probabilistic failure modes are less predictable and harder to surface in monitoring.</p>
+
+    <ul>
+      <li><strong>Shared devices.</strong> Multiple people sharing a device look identical to a probabilistic model. Household members, colleagues on a shared work machine, and customers who frequently switch devices are all at risk of incorrect merges.</li>
+      <li><strong>Default confidence thresholds.</strong> The thresholds Data Cloud ships with are starting points, not calibrated values. Applying them to your specific customer base without review means using a generic model on a specific dataset. Review probabilistic merge candidates before enabling at scale.</li>
+    </ul>
+
+    <h2>Monitoring resolution quality</h2>
+
+    <p>Data Cloud's built-in analytics cover identity resolution, but building additional monitoring is worth the effort.</p>
+
+    <ol>
+      <li>Track the ratio of source profiles to unified profiles over time. A sudden change in the merge ratio often signals a data quality issue upstream.</li>
+      <li>Sample and review high-confidence probabilistic merges periodically. Look for merges that seem demographically inconsistent.</li>
+      <li>Monitor for "super profiles" — unified individuals with an unusually high number of source profiles linked. These often indicate a bad match on a shared identifier.</li>
+    </ol>
+
+    <hr>
+
+    <p>Identity resolution is ongoing data quality work, not a one-time configuration. Teams that get consistent results from Data Cloud treat it as something to be monitored and refined over time, not a feature you enable and move on from.</p>
+  </div>
+</div>
+
+<!-- POST 4 -->
+<div class="post-page" id="post4">
+  <div class="post-hero">
+    <a class="back-link" onclick="showHome()">← Back to all articles</a>
+    <span class="post-tag tag-growth">Growth & Advanced</span>
+    <h1>AMPscript patterns for real-world personalisation: lookups, loops, and error handling</h1>
+    <p class="lead">Production-grade AMPscript patterns that go beyond tutorials — including the error handling patterns that stop your emails breaking silently at 2am.</p>
+    <div class="post-byline">
+      <div class="avatar" style="width:32px;height:32px;font-size:0.75rem;background:var(--tag-growth-bg);color:var(--tag-growth)">M</div>
+      <span>Matt</span><span>·</span><span>March 2025</span><span>·</span><span>10 min read</span>
+    </div>
+  </div>
+  <div class="post-content">
+    <p>Most SFMC practitioners pick up AMPscript after the point-and-click tools, and most tutorials stop at <code>AttributeValue()</code>, <code>LookupRows()</code>, and a conditional block or two. That's enough to get personalisation working. It's not enough to keep it working reliably at scale. This post covers the patterns that make AMPscript code resilient, maintainable, and debuggable in production.</p>
+
+    <h2>Building defensive lookups</h2>
+
+    <p>The most common AMPscript failure mode is a lookup that returns nothing, or a field that doesn't exist, producing either an empty string or a render error. The fix is to build defensiveness into every lookup from the start:</p>
+
+    <pre><code>%%[
+  /* Safe lookup with fallback */
+  SET @rows = LookupRows("Preferences_DE", "ContactKey", _SubscriberKey)
+  
+  IF RowCount(@rows) > 0 THEN
+    SET @row = Row(@rows, 1)
+    SET @preferredChannel = Field(@row, "PreferredChannel", "email")
+    SET @loyaltyTier = Field(@row, "LoyaltyTier", "standard")
+    SET @lastPurchaseDate = Field(@row, "LastPurchaseDate", "")
+  ELSE
+    /* Defaults when no record exists */
+    SET @preferredChannel = "email"
+    SET @loyaltyTier = "standard"
+    SET @lastPurchaseDate = ""
+  ENDIF
+]%%</code></pre>
+
+    <p>The third parameter in <code>Field()</code> is the default value returned when the field is null or the row doesn't exist. Using it consistently means empty merge fields never reach a customer.</p>
+
+    <h2>Iterating over multiple rows</h2>
+
+    <p>AMPscript's loop syntax is verbose but consistent. Cap your iterations; rendering delays with large datasets are real and they surface at the worst time:</p>
+
+    <pre><code>%%[
+  SET @productRows = LookupRows("Recommendations_DE", 
+    "ContactKey", _SubscriberKey)
+  SET @count = RowCount(@productRows)
+  
+  /* Cap at 4 products regardless of DE size */
+  SET @maxItems = IIF(@count > 4, 4, @count)
+  
+  SET @html = ""
+  SET @i = 1
+  
+  WHILE @i <= @maxItems DO
+    SET @row = Row(@productRows, @i)
+    SET @name = Field(@row, "ProductName", "")
+    SET @price = Field(@row, "Price", "0")
+    SET @url = Field(@row, "URL", "#")
+    SET @imgUrl = Field(@row, "ImageURL", "")
+    
+    /* Build HTML block — concatenate strings */
+    SET @html = CONCAT(@html, 
+      '&lt;div class="product-tile"&gt;',
+      '&lt;a href="', @url, '"&gt;',
+      '&lt;img src="', @imgUrl, '" alt="', @name, '"&gt;',
+      '&lt;p&gt;', @name, '&lt;/p&gt;',
+      '&lt;p&gt;$', @price, '&lt;/p&gt;',
+      '&lt;/a&gt;&lt;/div&gt;'
+    )
+    
+    SET @i = ADD(@i, 1)
+  WEND
+]%%
+
+%%[ IF @count > 0 THEN ]%%
+  %%=v(@html)=%%
+%%[ ELSE ]%%
+  &lt;p&gt;Check out our &lt;a href="/shop"&gt;latest products&lt;/a&gt;&lt;/p&gt;
+%%[ ENDIF ]%%</code></pre>
+
+    <h2>Date logic</h2>
+
+    <p>Date manipulation is a reliable source of production issues in AMPscript. The functions have specific expectations about input format, and they fail silently when those expectations aren't met:</p>
+
+    <pre><code>%%[
+  /* Safe date formatting with null check */
+  SET @rawDate = AttributeValue("LastPurchaseDate")
+  
+  IF NOT EMPTY(@rawDate) THEN
+    /* Format: "11/6/2025 12:00:00 AM" → "6 November 2025" */
+    SET @formattedDate = FORMAT(@rawDate, "d MMMM yyyy")
+    SET @daysSince = DATEDIFF(NOW(), @rawDate, "D")
+    
+    IF @daysSince < 30 THEN
+      SET @recencyLabel = "recently"
+    ELSEIF @daysSince < 90 THEN
+      SET @recencyLabel = "last quarter"
+    ELSE
+      SET @recencyLabel = "a while back"
+    ENDIF
+  ELSE
+    SET @formattedDate = ""
+    SET @recencyLabel = "previously"
+  ENDIF
+]%%
+
+%%[ IF NOT EMPTY(@formattedDate) THEN ]%%
+  You last shopped with us on %%=v(@formattedDate)=%%.
+%%[ ELSE ]%%
+  We'd love to see you shop with us again.
+%%[ ENDIF ]%%</code></pre>
+
+    <h2>The RAISEEXCEPTION pattern for critical fields</h2>
+
+    <p>Sometimes a missing value isn't a fallback case; it's a reason not to send at all. <code>RAISEEXCEPTION()</code> aborts the render and causes the send to fail for that specific contact:</p>
+
+    <pre><code>%%[
+  SET @orderId = AttributeValue("OrderId")
+  SET @orderTotal = AttributeValue("OrderTotal")
+  
+  /* For transactional emails, missing order data is critical */
+  IF EMPTY(@orderId) OR EMPTY(@orderTotal) THEN
+    RAISEEXCEPTION("Missing required order data for transactional send")
+  ENDIF
+]%%</code></pre>
+
+    <p>Use it sparingly, and only where sending without the data does more harm than not sending. The failure is logged in the send job and visible in Email Studio reporting, so you'll know which contacts were affected.</p>
+
+    <h2>Content Blocks as logic libraries</h2>
+
+    <p>Content Blocks are one of the more underused AMPscript patterns. A block containing lookup logic can be included in any template:</p>
+
+    <pre><code>%%[ ContentBlockByName("Shared Logic/Loyalty Tier Lookup") ]%%</code></pre>
+
+    <p>Any variable set in the included block is available in the parent template. Write the lookup logic once, reference it everywhere. When something changes (a new loyalty tier, a renamed DE), update it in one place.</p>
+
+    <hr>
+
+    <p>Production AMPscript is mostly about resilience. Defaults on every field, null checks before every render, <code>RAISEEXCEPTION()</code> where a failed send is genuinely better than a broken one, and Content Blocks for anything you'd otherwise copy-paste. None of it is exciting. It does make the 2am incidents considerably rarer.</p>
+  </div>
+</div>
+
+<!-- POST 5 -->
+<div class="post-page" id="post5">
+  <div class="post-hero">
+    <a class="back-link" onclick="showHome()">← Back to all articles</a>
+    <span class="post-tag tag-data">Data Cloud</span>
+    <h1>Activating Data Cloud segments into SFMC: the complete implementation guide</h1>
+    <p class="lead">A step-by-step walkthrough of activating Data Cloud segments into Marketing Cloud, including the gotchas around activation frequency and data mapping that the documentation skips.</p>
+    <div class="post-byline">
+      <div class="avatar" style="width:32px;height:32px;font-size:0.75rem;background:var(--tag-data-bg);color:var(--tag-data)">M</div>
+      <span>Matt</span><span>·</span><span>February 2025</span><span>·</span><span>13 min read</span>
+    </div>
+  </div>
+  <div class="post-content">
+    <p>Data Cloud and Marketing Cloud Engagement are built to work together, but getting the integration working in practice takes more depth than the documentation usually covers. This post walks through the full implementation: from setting up the connection to running your first activated send, including the issues that reliably appear along the way.</p>
+
+    <h2>How activation works</h2>
+
+    <p>When you activate a Data Cloud segment into Marketing Cloud, Data Cloud doesn't push records into a static Data Extension. It maintains a managed Data Extension in your Marketing Cloud instance and updates it on your configured activation schedule. A few things follow from this:</p>
+
+    <ul>
+      <li>Data Cloud controls the write operations to this DE. You can read from it but you should not write to it.</li>
+      <li>The DE lives in the Business Unit you configure during activation setup.</li>
+      <li>The schema of the DE is determined by the attributes you include in the activation — you can include more than just the segment membership flag.</li>
+      <li>Records in the DE represent current segment members. When a contact falls out of the segment, they are removed from the DE on the next activation run.</li>
+    </ul>
+
+    <div class="callout">
+      <strong>Worth noting:</strong> if you use this DE as a direct send audience and a contact falls out of the segment between the activation run and your send, they'll still receive it. The DE is a point-in-time snapshot, not a live filter. Build your send schedule around your activation timing accordingly.
+    </div>
+
+    <h2>Setting up the activation target</h2>
+
+    <p>Before activating a segment, you need a Marketing Cloud Activation Target configured in Data Cloud. This is a one-time setup per Marketing Cloud org. In Data Cloud:</p>
+
+    <ol>
+      <li>Go to <strong>Activation Targets</strong> under the Data Cloud menu.</li>
+      <li>Select "Marketing Cloud Engagement" as the target type.</li>
+      <li>Authenticate with your Marketing Cloud instance. You'll need Marketing Cloud admin credentials.</li>
+      <li>Select the Business Unit where activated DEs should be created. You can create multiple activation targets for multiple BUs.</li>
+      <li>Configure the Contact Point mapping: this tells Data Cloud how to map the Unified Individual's contact points (Email, Mobile) to Marketing Cloud's SubscriberKey structure.</li>
+    </ol>
+
+    <p>Contact Point mapping is where most implementations hit their first problem. Marketing Cloud uses SubscriberKey as the primary identifier; Data Cloud uses ContactId from the Unified Individual. You need a mapping that connects the two, typically via email address if there's no persistent shared ID.</p>
+
+    <h2>Configuring the activation</h2>
+
+    <p>With your activation target in place, open your segment and create an activation:</p>
+
+    <pre><code>Activation Configuration:
+  Target:          [Your MC Activation Target]
+  Segment:         [Your segment, e.g. "High LTV - Q3 Active"]
+  Contact Points:  Email (required), Mobile (optional)
+  
+  Activation Frequency Options:
+  ─ Continuous (near real-time, Streaming Insights required)
+  ─ Scheduled: 12-hourly / Daily / Weekly
+  
+  Attribute Enrichment:
+  ─ Include additional DMO attributes in the target DE
+  ─ e.g. LTV_Score, PredictedCategory, LastPurchaseDate
+  
+  Publish:         [Manual first run, then automated]</code></pre>
+
+    <p>Attribute enrichment is where the integration earns its overhead. Rather than a simple membership flag, you can push LTV scores, predicted categories, churn risk scores, and other enriched attributes into the DE directly. Those attributes are then available for AMPscript personalisation without needing additional lookups in the email.</p>
+
+    <h2>Choosing activation frequency</h2>
+
+    <p>Activation frequency is a genuinely consequential choice and one worth spending time on:</p>
+
+    <ul>
+      <li><strong>Continuous activation</strong> requires Streaming Insights and is appropriate for truly real-time use cases — immediate post-conversion suppression, real-time cart abandonment. It also carries higher infrastructure cost and requires your upstream data streams to be genuinely real-time.</li>
+      <li><strong>Daily activation</strong> fits most batch marketing use cases. A 02:00 run gives you a fresh DE in time for morning sends. Align the activation time with when your upstream pipeline finishes. Activating before the ETL has completed gives you stale segment membership.</li>
+      <li><strong>12-hourly activation</strong> is a useful middle ground for brands with significant evening activity. An activation at 02:00 and 14:00 means your afternoon sends use data that includes morning interactions.</li>
+    </ul>
+
+    <h2>Using activated segments in Journey Builder</h2>
+
+    <p>Activated segments can be used in Journey Builder via two approaches:</p>
+
+    <h3>Approach 1: DE-based entry source</h3>
+    <p>Use the activated DE directly as a Journey Builder entry source. Set the journey to evaluate the DE on a schedule aligned with your activation frequency. New additions to the DE since the last journey evaluation will be injected as new contacts.</p>
+
+    <h3>Approach 2: Audience entry via Data Cloud</h3>
+    <p>In SFMC with Data Cloud connected, you can configure a Journey entry source directly from a Data Cloud segment, bypassing the DE entirely. This approach uses Data Cloud's segment membership in real-time at the point of entry evaluation, rather than a cached snapshot in a DE.</p>
+
+    <div class="callout">
+      <strong>Approach 2 is preferable</strong> for journeys where segment freshness matters. Approach 1 is preferable when you need to enrich the DE with additional attributes before journey entry logic evaluates them.
+    </div>
+
+    <h2>Common gotchas</h2>
+
+    <ul>
+      <li><strong>The SubscriberKey mapping.</strong> If the email address that Data Cloud resolves to doesn't exist as a subscriber in your All Subscribers list, the activation will include the record in the DE but it won't be sendable. Run a reconciliation query after your first activation to surface this.</li>
+      <li><strong>DE schema changes break existing automations.</strong> If you modify the attribute enrichment configuration in your activation, the DE schema changes. Any automation or journey that references specific DE fields by name will break if those fields are removed. Treat DE schema changes with the same care as a database migration.</li>
+      <li><strong>Activation history vs. current membership.</strong> The activated DE reflects current segment membership. It does not provide history. If you need to know when a contact joined the segment or how long they've been a member, you need to build that tracking separately.</li>
+    </ul>
+
+    <hr>
+
+    <p>Data Cloud activation into Marketing Cloud is a real integration with real operational overhead. The implementations that hold up over time are the ones that treat the activation layer as infrastructure: documented schemas, monitored sync health, and a clear data ownership model between the two platforms.</p>
+  </div>
+</div>
+
+<!-- POST 6 -->
+<div class="post-page" id="post6">
+  <div class="post-hero">
+    <a class="back-link" onclick="showHome()">← Back to all articles</a>
+    <span class="post-tag tag-personal">Personalisation</span>
+    <h1>Salesforce Personalisation beacon setup: what the quick-start guide doesn't cover</h1>
+    <p class="lead">Getting the Personalisation beacon installed is the easy part. Getting it to track the right events, in the right shape, for the campaigns you actually want to run — that takes more work.</p>
+    <div class="post-byline">
+      <div class="avatar" style="width:32px;height:32px;font-size:0.75rem;background:var(--tag-personal-bg);color:var(--tag-personal)">M</div>
+      <span>Matt</span><span>·</span><span>January 2025</span><span>·</span><span>11 min read</span>
+    </div>
+  </div>
+  <div class="post-content">
+    <p>The Salesforce Personalisation quick-start guide will get you to a working beacon in an afternoon. Add the script tag, confirm events are flowing, move on. The problem isn't getting events to fire. The gap between "events are firing" and "campaigns are working" is almost entirely determined by decisions made during beacon setup. And most of those decisions are painful to reverse after the fact.</p>
+
+    <p>This post covers the four that matter most: sitemap configuration, catalog structure, event schema design, and the identity layer that connects web behaviour to your Marketing Cloud contact record.</p>
+
+    <h2>The sitemap does most of the work</h2>
+
+    <p>The sitemap is a JavaScript configuration object that tells the beacon what kind of page it's on, what catalog items are present, and what events to fire. Many implementations skip detailed sitemap configuration and rely on default page tracking. That's fine for basic analytics. It's not enough for most personalisation campaigns.</p>
+
+    <p>A configured sitemap entry for a product detail page:</p>
+
+    <pre><code>// sitemap.js — Product Detail Page configuration
+SalesforceInteractions.init({
+  sitemap: {
+    global: {
+      onActionEvent: (actionEvent) => {
+        // Attach authenticated user identity if available
+        const userId = window.dataLayer?.find(e => e.userId)?.userId;
+        if (userId) {
+          return {
+            ...actionEvent,
+            user: {
+              attributes: {
+                emailAddress: window.dataLayer.find(e => e.userEmail)?.userEmail
+              }
+            }
+          };
+        }
+        return actionEvent;
+      }
+    },
+    pageTypeDefault: {
+      name: () => document.title,
+    },
+    pages: [
+      {
+        // Product detail pages
+        url: /\/products\/[^/]+/,
+        name: () => "Product Detail",
+        action: "View Item",
+        catalog: {
+          Item: [
+            {
+              id: () => document.querySelector('[data-product-id]')?.dataset.productId,
+              attributes: {
+                name: () => document.querySelector('[data-product-name]')?.dataset.productName,
+                price: () => parseFloat(document.querySelector('[data-product-price]')?.dataset.productPrice),
+                category: () => document.querySelector('[data-product-category]')?.dataset.productCategory,
+                imageUrl: () => document.querySelector('.product-hero-image')?.src,
+                url: () => window.location.href
+              }
+            }
+          ]
+        }
+      },
+      {
+        // Category listing pages
+        url: /\/category\/[^/]+/,
+        name: () => "Category Page",
+        action: "View Category",
+        catalog: {
+          Category: [
+            {
+              id: () => window.location.pathname.split('/category/')[1],
+              attributes: {
+                name: () => document.querySelector('h1.category-title')?.textContent?.trim()
+              }
+            }
+          ]
+        }
+      }
+    ]
+  }
+});</code></pre>
+
+    <div class="callout">
+      <strong>Schema first:</strong> every catalog attribute you want available for segmentation, recipe ingredients, or campaign targeting must be in the beacon from day one. Historical event data can't be retrospectively enriched. Define the schema before going live, not after a campaign fails to find the attributes it needs.
+    </div>
+
+    <h2>Catalog object hierarchy</h2>
+
+    <p>Salesforce Personalisation supports a catalog hierarchy — typically Item, Category, and optionally Brand or custom dimensions. The relationships between these objects determine what's available in Einstein recipes and segmentation rules.</p>
+
+    <p>The common mistake is treating catalog objects as flat tags rather than structured relationships. An Item with a Category relationship lets Personalisation recommend more from that category. Add a Brand relationship and it can factor brand affinity into results. Each relationship you skip is a recipe ingredient or exclusion rule you can't use later.</p>
+
+    <p>A reasonable starting hierarchy for a retail implementation:</p>
+
+    <pre><code>Item (product)
+  ├── id: SKU or product ID (must be stable — never change this)
+  ├── name, price, imageUrl, url (standard attributes)
+  ├── category: Category object ID  ← relationship
+  ├── brand: Brand object ID        ← relationship
+  └── inStock: boolean              ← custom attribute for exclusion rules
+
+Category
+  ├── id: category slug
+  └── name: display name
+
+Brand
+  ├── id: brand slug
+  └── name: display name</code></pre>
+
+    <h2>Connecting anonymous to known visitors</h2>
+
+    <p>Personalisation tracks visitors anonymously by default, using a first-party cookie. When someone authenticates (logs in, fills a form, completes a purchase), you need to tell it who they are so their anonymous history can merge with their known profile.</p>
+
+    <p>This happens via the <code>user</code> block in action events. Email address is the standard identity anchor; it's the field Personalisation uses to match against your Marketing Cloud contact record:</p>
+
+    <pre><code>// Fire on login or account page load when user is authenticated
+SalesforceInteractions.sendEvent({
+  interaction: {
+    name: "Identity Event",
+    eventType: SalesforceInteractions.EventType.IdentityEvent
+  },
+  user: {
+    attributes: {
+      emailAddress: currentUser.email,  // required for MC matching
+      firstName: currentUser.firstName,
+      lastName: currentUser.lastName,
+      loyaltyTier: currentUser.tier     // custom attribute
+    }
+  }
+});</code></pre>
+
+    <div class="callout">
+      <strong>Fire it early:</strong> send the identity event as soon as authentication is confirmed, ideally on the same page load rather than deferred. The anonymous-to-known stitching happens at event time. Any activity between authentication and the identity event firing stays on the anonymous profile.
+    </div>
+
+    <h2>Validation before going live</h2>
+
+    <p>The event stream (Channels → Web → Event Stream in the platform UI) shows raw events as they fire. Before enabling any campaign, confirm:</p>
+
+    <ul>
+      <li>All page types in your sitemap are appearing with the correct action name</li>
+      <li>Catalog items are appearing with populated attributes, especially <code>id</code>, <code>price</code>, and any fields your recipes will use</li>
+      <li>The <code>user</code> block is appearing on authenticated sessions with a valid email address</li>
+      <li>Events are firing once per page, not multiple times (a common issue with single-page apps where the sitemap URL matching fires on route changes)</li>
+    </ul>
+
+    <p>After a day of production traffic, check the Catalog section of the UI too. It shows which items have been seen, attribute completeness, and missing relationships. Incomplete catalog records are one of the most frequent causes of Einstein recipes returning empty or poor-quality results.</p>
+
+    <hr>
+
+    <p>Beacon setup is infrastructure. Get the sitemap, catalog schema, and identity layer right and every campaign built on top of them is easier to build and easier to debug. Get it wrong and the gaps tend to surface exactly when you don't want them to, usually when a campaign is already running.</p>
+  </div>
+</div>
+
+<!-- POST 7 -->
+<div class="post-page" id="post7">
+  <div class="post-hero">
+    <a class="back-link" onclick="showHome()">← Back to all articles</a>
+    <span class="post-tag tag-personal">Personalisation</span>
+    <h1>Einstein recipes in Salesforce Personalisation: building recommendations that actually convert</h1>
+    <p class="lead">Einstein recipes are only as good as the signals you feed them. A guide to ingredient selection, exclusion rules, and the testing approach that tells you whether your recipe is working.</p>
+    <div class="post-byline">
+      <div class="avatar" style="width:32px;height:32px;font-size:0.75rem;background:var(--tag-personal-bg);color:var(--tag-personal)">M</div>
+      <span>Matt</span><span>·</span><span>December 2024</span><span>·</span><span>10 min read</span>
+    </div>
+  </div>
+  <div class="post-content">
+    <p>Einstein recipes are Salesforce Personalisation's recommendation engine. They take behavioural signals (views, purchases, wishlist adds, cart abandons) and use them to rank catalog items for each visitor. The interface is approachable enough that it can feel like there's not much that can go wrong. There is.</p>
+
+    <p>The decisions inside a recipe determine whether your recommendations are genuinely personalised or a lightly shuffled version of your bestseller list. This post covers the ones that matter.</p>
+
+    <h2>What a recipe actually does</h2>
+
+    <p>An Einstein recipe produces a ranked list of catalog items for a given visitor at a given moment. It combines two things: a scoring model (the algorithm) and a set of ingredients and exclusions (the signals and filters you configure).</p>
+
+    <p>The available scoring models include collaborative filtering, content-based filtering, trending, and popularity, each with different data requirements. Collaborative filtering ("visitors who viewed this also viewed...") needs sufficient co-occurrence data; on low-traffic sites or for niche catalog items, it frequently falls back to popularity results. Knowing how the fallback behaves matters when you're setting expectations for what a recipe will actually produce in production.</p>
+
+    <h2>Ingredient selection</h2>
+
+    <p>Ingredients are the behavioural signals the recipe uses as inputs. Available options include View Item, Purchase, Add to Cart, Add to Wishlist, and any custom events you've instrumented in your beacon.</p>
+
+    <p>Adding all available signals feels like it should produce better results. In practice, signals with very different intent levels can dilute each other. A visitor who viewed 40 products and purchased one has a very different signal profile depending on whether view and purchase events carry equal weight. A few things to consider:</p>
+
+    <ul>
+      <li><strong>Purchase signals</strong> are high-intent and high-confidence. They're the strongest signal of what a customer actually wants.</li>
+      <li><strong>View signals</strong> are high-volume but noisy. A customer who browses extensively may be researching rather than intending to buy. Views are useful for cold-start personalisation (where there's no purchase history) but can wash out purchase signals if over-weighted.</li>
+      <li><strong>Add to Cart / Wishlist</strong> sit between the two: higher intent than a view, but not a completed transaction. Useful as a tiebreaker signal.</li>
+    </ul>
+
+    <div class="callout">
+      <strong>A reasonable starting configuration:</strong> Purchase as primary ingredient, Add to Cart as secondary, and View as a fallback that only activates when purchase data is thin. Review signal weightings after 30 days and adjust based on what the recipe is actually returning.
+    </div>
+
+    <h2>Exclusion rules</h2>
+
+    <p>Exclusion rules filter items out of the recommendation output. The most important one for any commerce implementation is obvious enough that it gets missed surprisingly often: exclude items the visitor has already purchased.</p>
+
+    <pre><code>// Recommended exclusion rules for a retail recipe
+Exclusions:
+  1. Purchased Items
+     → Exclude: Items where Purchase event exists for this visitor
+     → Lookback: 365 days (or lifetime, depending on repurchase cycle)
+
+  2. Out of Stock
+     → Exclude: Items where catalog attribute "inStock" = false
+     → Note: requires inStock attribute in your beacon catalog events
+
+  3. Currently Viewing
+     → Exclude: The item currently being viewed (on PDP pages)
+     → Prevents the current item appearing in "you may also like"
+
+  4. Low Inventory (optional)
+     → Exclude: Items where catalog attribute "inventoryCount" < 3
+     → Useful for avoiding recommendations you can't fulfil</code></pre>
+
+    <p>The out-of-stock exclusion is worth specific attention. It requires the beacon to be sending inventory status as a catalog attribute, and it requires that attribute to stay current. Recommending an out-of-stock item creates friction right at the point a visitor is ready to convert. That's worse than showing nothing.</p>
+
+    <h2>Boost rules</h2>
+
+    <p>Boost rules increase the score of items meeting certain criteria without excluding everything else. They're useful for layering business rules on top of the algorithmic ranking:</p>
+
+    <ul>
+      <li><strong>Boost same-category items</strong> on product detail pages to keep recommendations contextually relevant</li>
+      <li><strong>Boost higher-margin items</strong> when margin data is available as a catalog attribute</li>
+      <li><strong>Boost new arrivals</strong> for visitors who have historically engaged with new products (requires a custom "newArrival" catalog attribute with a timestamp)</li>
+      <li><strong>Boost items on promotion</strong> when a campaign is running</li>
+    </ul>
+
+    <p>Boosts work best when used sparingly. A recipe with aggressive boosts across multiple dimensions can override the algorithm almost entirely, which turns Einstein into a rule-based merchandiser. The reason to use a recipe in the first place is that the algorithm surfaces items individual visitors are likely to want. Too many boosts reduce that signal considerably.</p>
+
+    <h2>Testing recipe performance</h2>
+
+    <p>Personalisation campaigns support A/B testing natively. This is the right way to validate a recipe. A clean test structure:</p>
+
+    <ul>
+      <li><strong>Control:</strong> no recommendation widget (or your existing non-personalised widget)</li>
+      <li><strong>Variant A:</strong> Einstein recipe recommendations</li>
+      <li>Optional Variant B: a different recipe configuration</li>
+    </ul>
+
+    <p>The metric that matters most depends on your campaign placement. For a product detail page recommendation widget, track add-to-cart rate and revenue per visitor for users who interacted with the widget versus those who didn't. For a homepage or category page widget, track click-through rate and downstream conversion.</p>
+
+    <blockquote>Personalisation reports clicks on recommendation items but doesn't automatically attribute downstream conversion. Connecting campaign data to order data (through Data Cloud or a custom event) is necessary for a complete revenue attribution picture.</blockquote>
+
+    <h2>Cold-start visitors</h2>
+
+    <p>Einstein recipes need behavioural data. A first-session visitor has none: no view history, no purchases, nothing for the algorithm to work with. Every recipe needs a strategy for this.</p>
+
+    <p>The default fallback is trending or popularity results, which is a reasonable baseline. There are ways to improve it:</p>
+
+    <ul>
+      <li>Using UTM parameters or referrer data to infer intent. A visitor arriving from a "summer dresses" campaign is a different cold-start than one arriving from a generic search</li>
+      <li>Using geographic data to weight regional bestsellers</li>
+      <li>Using the current page context: on a category page, cold-start recommendations from that category are more relevant than site-wide bestsellers</li>
+    </ul>
+
+    <hr>
+
+    <p>A recipe with a clear ingredient hierarchy, appropriate exclusions, conservative boosts, and a considered cold-start strategy will consistently outperform one set up quickly and left to run. The algorithm does the work. The configuration determines the quality of what it has to work with.</p>
+  </div>
+</div>
+
+<!-- ===================== ABOUT PAGE ===================== -->
+<div class="about-page" id="aboutPage">
+
+  <div class="about-page-hero">
+    <div class="about-page-hero-inner">
+      <button class="back-link" onclick="showHome()">← Back to articles</button>
+      <h1>A practitioner's notebook<br>on <span>Salesforce Marketing Cloud.</span></h1>
+      <p class="lead">CloudSignal documents what working with SFMC actually looks like — the implementation details, the failure modes, the tradeoffs that vendor docs gloss over. Written by someone who does this day-to-day, for people who do the same.</p>
+    </div>
+  </div>
+
+  <div class="about-body">
+    <div class="about-body-left">
+
+      <h2>Why this exists</h2>
+      <p>Most SFMC content falls into one of two categories: official documentation that covers the what but not the why, or surface-level tutorials that stop before the complexity starts. CloudSignal is an attempt to fill the gap between them.</p>
+      <p>Every post here comes from something I've built, tested, or broken in a real implementation. The aim is to be specific enough to be genuinely useful — not just directionally correct, but specific enough that you can apply it to the thing you're working on right now.</p>
+      <p>The site also doubles as a <strong>live personalisation sandbox</strong>. Each Personalisation category post documents something I've tested or configured on this site directly, so there's a feedback loop between the writing and the implementation.</p>
+
+      <hr class="about-divider">
+
+      <h2>The four categories</h2>
+      <p>Articles are grouped into four areas, each covering a distinct part of the platform.</p>
+
+      <div class="category-cards">
+        <div class="category-card">
+          <span class="cat-chip tag-engage">Engagement</span>
+          <div class="cat-desc">
+            <strong>Journey Builder, Email Studio, AMPscript, SSJS</strong>
+            The core send-and-automate layer: how contacts enter journeys, how suppression works, how to write AMPscript that doesn't break silently, and how to choose between AMPscript and SSJS for a given job.
+          </div>
+        </div>
+        <div class="category-card">
+          <span class="cat-chip tag-growth">Growth &amp; Advanced</span>
+          <div class="cat-desc">
+            <strong>Marketing Cloud Next, agentic marketing, AI orchestration</strong>
+            The forward-looking section. Posts here track the shift from rule-based to AI-orchestrated marketing — what Marketing Cloud Next means in practice, how agentic systems change the practitioner's role, and what's worth paying attention to now.
+          </div>
+        </div>
+        <div class="category-card">
+          <span class="cat-chip tag-data">Data Cloud</span>
+          <div class="cat-desc">
+            <strong>Identity resolution, segmentation, DMOs, activation</strong>
+            Getting data into a unified profile and getting it back out to Marketing Cloud. Identity resolution match rules, segment activation patterns, and the operational overhead that comes with the integration.
+          </div>
+        </div>
+        <div class="category-card">
+          <span class="cat-chip tag-personal">Personalisation</span>
+          <div class="cat-desc">
+            <strong>Salesforce Personalisation, Einstein recipes, behavioural tracking</strong>
+            Beacon setup, catalog object design, Einstein recipe configuration, and A/B testing. Articles in this category are informed by live testing on this site.
+          </div>
+        </div>
+      </div>
+
+      <div class="about-cta-row">
+        <a class="btn-primary" href="#" onclick="showHome(); return false;">Read the articles</a>
+        <a class="btn-ghost" href="#newsletter" onclick="showHome(); setTimeout(()=>document.getElementById('newsletter').scrollIntoView({behavior:'smooth'}),100); return false;">Subscribe</a>
+      </div>
+
+    </div>
+
+    <div class="about-body-right">
+
+      <h2>About the author</h2>
+
+      <div style="display:flex;align-items:center;gap:16px;margin-bottom:1.5rem;padding-bottom:1.5rem;border-bottom:1px solid var(--rule)">
+        <div style="width:56px;height:56px;border-radius:50%;background:var(--accent-glow);display:flex;align-items:center;justify-content:center;font-family:var(--font-display);font-weight:800;font-size:1.1rem;color:var(--accent);flex-shrink:0">M</div>
+        <div>
+          <div style="font-family:var(--font-display);font-weight:700;font-size:1.05rem;letter-spacing:-0.01em">Matt</div>
+          <div style="font-size:0.8rem;color:var(--ink-ghost);font-family:var(--font-mono);margin-top:2px">Salesforce Marketing Cloud practitioner</div>
+        </div>
+      </div>
+
+      <p style="font-size:0.9rem;color:var(--ink-muted);font-weight:300;line-height:1.8;margin-bottom:1rem">I work across the full SFMC stack — Engagement, Data Cloud, and Salesforce Personalisation — and I'm particularly interested in the intersection of data activation and real-time decisioning.</p>
+      <p style="font-size:0.9rem;color:var(--ink-muted);font-weight:300;line-height:1.8;margin-bottom:1rem">CloudSignal grew out of notes I was keeping anyway. Publishing them forces a level of rigour that private notes don't — if it's going out publicly, it has to be right.</p>
+      <p style="font-size:0.9rem;color:var(--ink-muted);font-weight:300;line-height:1.8;margin-bottom:2rem">I'm also using this site to expand my visibility in the SFMC community. If something here is useful, or wrong, I'd like to know either way.</p>
+
+      <hr class="about-divider">
+
+      <h2>This site as a sandbox</h2>
+
+      <div class="sandbox-block">
+        <h3>Personalisation experiments</h3>
+        <p>CloudSignal runs Salesforce Personalisation. The following integrations are configured or planned — articles in the Personalisation category document each one as it's built.</p>
+        <ul class="sandbox-items">
+          <li class="active">Beacon + sitemap configuration</li>
+          <li class="active">Catalog object hierarchy (Item, Category)</li>
+          <li class="active">Anonymous-to-known identity stitching</li>
+          <li>Einstein recipe — article recommendations</li>
+          <li>A/B test: recommendation widget vs. no widget</li>
+          <li>Data Cloud segment activation → personalised content</li>
+        </ul>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- FOOTER (repeated on about page) -->
+  <footer style="border-top:1px solid var(--rule);padding:2rem var(--gutter);max-width:var(--max);margin:0 auto;display:flex;align-items:center;justify-content:space-between;">
+    <a class="logo" href="#" onclick="showHome()" aria-label="CloudSignal home"><span class="logo-dot"></span>CloudSignal</a>
+    <p style="font-size:0.8rem;color:var(--ink-ghost);font-family:var(--font-mono)">© 2025 · Made for the SFMC community</p>
+  </footer>
+
+</div>
+<!-- ===================== END ABOUT PAGE ===================== -->
+
+<!-- JS -->
+<script>
+  function showPost(id) {
+    document.getElementById('mainView').classList.add('hidden');
+    document.querySelectorAll('.post-page').forEach(p => p.classList.remove('visible'));
+    document.getElementById(id).classList.add('visible');
+    window.scrollTo(0, 0);
+  }
+
+  function showHome() {
+    document.getElementById('mainView').classList.remove('hidden');
+    document.querySelectorAll('.post-page').forEach(p => p.classList.remove('visible'));
+    document.getElementById('aboutPage').classList.remove('visible');
+    window.scrollTo(0, 0);
+  }
+
+  function filterPosts(cat, btn) {
+    document.querySelectorAll('.filter-tab').forEach(t => t.classList.remove('active'));
+    btn.classList.add('active');
+    document.querySelectorAll('.post-card').forEach(card => {
+      if (cat === 'all' || card.dataset.category === cat) {
+        card.setAttribute('data-hidden', 'false');
+        card.style.display = 'block';
+        // Reset grid column
+        if (cat !== 'all') {
+          card.classList.remove('featured', 'side', 'third');
+          card.classList.add('third');
+        }
+      } else {
+        card.style.display = 'none';
+      }
+    });
+    if (cat === 'all') {
+      // Restore original grid layout
+      const cards = document.querySelectorAll('.post-card');
+      const layouts = ['featured', 'side', 'third', 'third', 'third', 'third', 'third'];
+      cards.forEach((c, i) => {
+        c.classList.remove('featured', 'side', 'third');
+        if (layouts[i]) c.classList.add(layouts[i]);
+      });
+    }
+  }
+
+  function showAbout() {
+    document.getElementById('mainView').classList.add('hidden');
+    document.querySelectorAll('.post-page').forEach(p => p.classList.remove('visible'));
+    document.getElementById('aboutPage').classList.add('visible');
+    window.scrollTo(0, 0);
+  }
+
+  function handleSubscribe() {
+    const input = document.querySelector('.signup-form input');
+    if (input.value && input.value.includes('@')) {
+      input.value = '';
+      input.placeholder = 'Subscribed!';
+      setTimeout(() => { input.placeholder = 'your@email.com'; }, 3000);
+    }
+  }
+</script>
+
+<!-- ABOUT PAGE -->
+<div class="post-page" id="aboutPage">
+  <div class="post-hero">
+    <a class="back-link" onclick="showHome()">← Back to all articles</a>
+    <h1>About CloudSignal</h1>
+    <p class="lead">A practitioner-built space for real SFMC implementation work — and a live sandbox for the personalisation techniques written about here.</p>
+  </div>
+  <div class="post-content">
+
+    <h2>Why this exists</h2>
+
+    <p>CloudSignal started from a straightforward frustration: most SFMC content online is either surface-level documentation repackaged as a blog post, or vendor marketing dressed as a tutorial. Both are useful to a point. Neither is what you want when you're staring at a Journey Builder configuration problem at scale, trying to understand why identity resolution is merging profiles it shouldn't, or working out whether your Einstein recipe is doing anything useful at all.</p>
+
+    <p>The aim here is to write the articles I wanted to find when I was working through those problems. Precise, implementation-focused, and honest about the parts that don't work cleanly. No vendor relationships to protect, no course to sell.</p>
+
+    <h2>Who writes it</h2>
+
+    <p>Matt. I work in Salesforce Marketing Cloud day-to-day — across Engagement, Data Cloud, and Salesforce Personalisation. My background is on the implementation and architecture side: building the journeys, writing the AMPscript, configuring the identity resolution rulesets, setting up the Personalisation beacon and recipes. The articles here come from that work directly.</p>
+
+    <p>This site also serves as a visibility project within the SFMC ecosystem. If you've found something useful here and want to connect or collaborate, you can find me on <a href="https://www.linkedin.com/in/" style="color:var(--accent)">LinkedIn</a>.</p>
+
+    <h2>What this site covers</h2>
+
+    <p>Posts are grouped into four categories, each reflecting a distinct part of the platform.</p>
+
+    <p><strong>Engagement</strong> covers the practical implementation layer: Journey Builder, Email Studio, Mobile, AMPscript, SSJS, APIs, and automation architecture. This is the day-to-day tooling most SFMC practitioners spend the majority of their time in.</p>
+
+    <p><strong>Growth &amp; Advanced</strong> is the forward-looking category. Marketing Cloud Next, agentic marketing, AI-driven orchestration, and what the shift from rule-based to autonomous campaign management looks like in practice. The aim is to document this transition as it happens.</p>
+
+    <p><strong>Data Cloud</strong> covers the data layer: identity resolution, Data Model Objects, segmentation, activation into Marketing Cloud, and Calculated Insights. Increasingly the foundation everything else sits on.</p>
+
+    <p><strong>Personalisation</strong> covers Salesforce Personalisation (formerly Interaction Studio): beacon setup, catalog configuration, Einstein recipes, campaign types, and real-time decisioning. This category also documents how CloudSignal itself uses the product — the site runs Personalisation, so articles here are informed by what's actually deployed here.</p>
+
+    <h2>This site as a sandbox</h2>
+
+    <p>One of the original goals for CloudSignal was to have somewhere to test SFMC personalisation techniques properly, rather than in client environments. This site runs Salesforce Personalisation. As features get implemented — Einstein recipe campaigns, web campaigns, A/B tests, Data Cloud integration — those implementations get written up as posts in the Personalisation category.</p>
+
+    <p>The architecture is deliberately simple: a single static HTML file, hosted on GitHub Pages. No server, no CMS, no build pipeline. The simplicity makes it easier to instrument and test against. It also means the whole site deploys in seconds and costs nothing to run.</p>
+
+    <h2>The posting cadence</h2>
+
+    <p>Posts go up when there's something worth writing about. There's no artificial cadence to hit. The aim is roughly monthly, but a longer post that's genuinely useful is better than a shorter post filed on schedule.</p>
+
+    <p>If you want to know when new posts go up, the newsletter is the most reliable way. No roundups, no digest format — just the next article when it's ready.</p>
+
+    <hr>
+
+    <p>If you've spotted an error, have a question about something covered here, or want to discuss an implementation problem, the best place to reach me is <a href="https://www.linkedin.com/in/" style="color:var(--accent)">LinkedIn</a>.</p>
+
+  </div>
+</div>
+
+</body>
+</html>
